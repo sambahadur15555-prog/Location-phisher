@@ -45,7 +45,7 @@ Location-phisher/
 
 ---
 
-##🛠️ Requirements
+## 🛠️ Requirements
  * Python 3 (flask, flask-socketio)
  * Cloudflared (for public tunnel URLs)
  * Git & Bash
@@ -53,25 +53,25 @@ Location-phisher/
 
 ---
  
-##📥 Installation
+## 📥 Installation
 1. Clone the Repository
 ```bash
 git clone https://github.com/sambahadur15555-prog/Location-phisher.git
 cd Location-phisher
 ```
 2. Install Dependencies
-*On Termux (Android):
+**On Termux (Android):**
 ```bash
 pkg update && pkg install -y python cloudflared git
 pip install flask flask-socketio
 termux-setup-storage
 ```
-*On Kali Linux:
+**On Kali Linux:**
 ```bash
 sudo apt update && sudo apt install -y python3 python3-pip git
 pip3 install flask flask-socketio
 ```
-*on Ubuntu/debin:
+**on Ubuntu/debin:**
 ```bash
 apt update && apt install -ve pythons python3-pip git
 pip3 install flask flask-socketio
@@ -80,7 +80,7 @@ pip3 install flask flask-socketio
 
 ---
 
-##▶️ Usage
+## ▶️ Usage
 Run the automated setup script (optional):
 ```bash
 bash Installed.sh
@@ -97,7 +97,7 @@ Once started, the terminal will display:
 
  ---
    
-##⚖️ Ethical Use Policy
+## ⚖️ Ethical Use Policy
 This project is created strictly for:
  * Cybersecurity education and awareness.
  * Authorized security testing and demonstrations.
@@ -110,19 +110,19 @@ Important:
 
  ---
    
-##👨‍💻 Developer
+## 👨‍💻 Developer
 Sam Bahadur Thapa
  * GitHub: @sambahadur15555-prog
  * Repository: Location-phisher
 
 ---
 
-##📜 License
+## 📜 License
 This project is intended for educational purposes. All rights and usage terms are managed by the repository owner.
 
 ---
 
-##🌍 Location-Phisher
+## 🌍 Location-Phisher
 Learn Cybersecurity. Understand Privacy. Stay Ethical.
 
 ---
