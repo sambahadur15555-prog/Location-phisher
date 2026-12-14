@@ -51,7 +51,7 @@ Location-phisher/
  * Git & Bash
  * Modern Web Browser
 
- ---
+---
  
 ##📥 Installation
 1. Clone the Repository
@@ -124,3 +124,5 @@ This project is intended for educational purposes. All rights and usage terms ar
 
 ##🌍 Location-Phisher
 Learn Cybersecurity. Understand Privacy. Stay Ethical.
+
+---
