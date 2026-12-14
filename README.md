@@ -1,51 +1,77 @@
-LCA
+# 🚀 LCA
 
-LCA Project Repository
+**LCA - Lightweight Application Project**
 
-Welcome to LCA! This repository contains the project files, installation script, and server components.
+Welcome to the official LCA repository!
 
-📁 Project Structure
+## 📌 About
 
+LCA is a project containing application files, installation scripts, and a Python server.
+
+## 📂 Project Structure
+
+```text
 LCA/
 ├── App/
-│   └── file
+│   └── file/
 ├── Installed.sh
 ├── server.py
 └── README.md
+```
 
-🚀 Getting Started
+## ✨ Features
 
-1. Clone the Repository
+- Application file management
+- Shell installation support
+- Python server
+- Lightweight project structure
+- GitHub integration
 
+## 🛠️ Requirements
+
+- Python 3
+- Bash
+- Git
+- Linux or Termux environment
+
+## 📥 Installation
+
+Clone the repository:
+
+```bash
 git clone https://github.com/sambahadur15555-prog/LCA.git
+```
 
-2. Open the Project
+Open the project:
 
+```bash
 cd LCA
+```
 
-3. Run the Server
+## ▶️ Usage
 
+Run the Python server:
+
+```bash
 python server.py
+```
 
-🛠️ Technologies
+Run the installation script:
 
-- HTML
-- Shell Script
-- Python
+```bash
+bash Installed.sh
+```
 
-📌 Project Information
+## 👨‍💻 Developer
 
-- Project Name: LCA
-- Repository Owner: sambahadur15555-prog
-- Platform: GitHub
-- Visibility: Public
+**Sam Bahadur Thapa**
 
-👨‍💻 Developer
+GitHub: [Sam Bahadur](https://github.com/sambahadur15555-prog)
 
-Created and maintained by Sam Bahadur Thapa.
+## 📜 License
 
-GitHub: https://github.com/sambahadur15555-prog
+This project is available as a public GitHub repository.
 
 ---
 
-⭐ Thank you for visiting the LCA repository!
+**Made with Python, Bash and Creativity.**
