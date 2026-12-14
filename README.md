@@ -1,120 +1,106 @@
 # 🌍 Location-Phisher
 
-### 🔐 Ethical Cybersecurity & Location Awareness Project
+## 🔐 Ethical Cybersecurity & Location Awareness Project
 
 Welcome to **Location-Phisher**!
 
-Location-Phisher is an educational cybersecurity project designed to help learners understand browser-based location permissions, web technologies, and location privacy.
+Location-Phisher is an educational cybersecurity project designed to help learners understand browser-based location and camera permissions, device telemetry headers, web technologies, and online privacy.
 
 This project is intended strictly for ethical learning, authorized testing, and cybersecurity awareness.
 
+---
+
 ## 📌 About the Project
 
-Location-Phisher provides an educational environment for exploring location-sharing concepts and browser permission behavior.
+Location-Phisher provides an educational environment for exploring location-sharing concepts, browser permission behavior, and cross-platform web server deployment across **Termux (Android)**, **Kali Linux**, **Ubuntu**, and other Linux distributions.
 
-It includes a web-based interface and dashboard for managing and viewing authorized demonstrations.
+It includes a web-based demonstration interface and a real-time dashboard for managing and viewing authorized demonstrations.
+
+---
 
 ## ✨ Features
 
-- 🌐 Web-based application
-- 📊 Interactive Dashboard
-- 📍 Consent-based location demonstrations
-- 🔐 Browser permission awareness
-- 🧪 Ethical cybersecurity learning
-- 📱 Mobile-friendly interface
-- 🖥️ Browser compatibility
-- 📂 Application file management
-- ⚙️ Installation script
-- 🐍 Python server
+- 🌐 **Cross-Platform Server:** Works smoothly on Termux (Android), Kali Linux, Ubuntu, and other Linux systems.
+- 📊 **Live Interactive Dashboard:** Real-time map visualization and status tracking via Flask-SocketIO.
+- 📍 **Consent-Based Location & Camera Demo:** Demonstrates how modern browsers handle explicit permission prompts.
+- 💻 **Browser & Device Telemetry:** Displays client IP headers, browser User-Agent, platform, and estimated browser memory/storage quotas.
+- 🔗 **Tunneling Support:** Automatic public URL generation via `cloudflared` for authorized testing.
+- 📂 **Flexible File Structure:** Automatically detects frontend files inside `App/file/` or the root directory.
+- ⚙️ **Automated Setup:** Includes `Installed.sh` for quick environment configuration.
 
-## 📊 Dashboard
-
-The project includes a dashboard designed to provide an organized view of the application's available features and authorized testing activities.
-
-## 🌐 Browser Support
-
-The application is designed for browser-based use.
-
-- Compatible browsers depend on the implemented web technologies.
-- Location access requires browser permission.
-- Other websites should continue to work normally.
-- Opening the GitHub repository and running the application are separate actions.
+---
 
 ## 📁 Project Structure
 
 ```text
-Location-Phisher/
+Location-phisher/
 ├── App/
 │   └── file/
+│       ├── index.html
+│       └── Dashboard.html
 ├── Installed.sh
 ├── server.py
 └── README.md
 ```
 
-## 🛠️ Requirements
-
-- Python 3
-- Git
-- Bash
-- Modern web browser
-
-## 📥 Installation
-
-Clone the repository:
-
+##🛠️ Requirements
+ * Python 3 (flask, flask-socketio)
+ * Cloudflared (for public tunnel URLs)
+ * Git & Bash
+ * Modern Web Browser
+##📥 Installation
+1. Clone the Repository
 ```bash
 git clone https://github.com/sambahadur15555-prog/Location-phisher.git
-```
-
-Enter the project directory:
-
-```bash
 cd Location-phisher
 ```
-
-## ▶️ Usage
-
-Start the Python server:
-
+2. Install Dependencies
+*On Termux (Android):
 ```bash
-python server.py
+pkg update && pkg install -y python cloudflared git
+pip install flask flask-socketio
+termux-setup-storage
 ```
-
-Run the installation script:
-
+*On Kali Linux:
+```bash
+sudo apt update && sudo apt install -y python3 python3-pip git
+pip3 install flask flask-socketio
+```
+*on Ubuntu/debin:
+```bash
+apt update && apt install -ve pythons python3-pip git
+pip3 install flask flask-socketio
+```
+(Ensure cloudflared is installed and available in your system PATH.)
+##▶️ Usage
+Run the automated setup script (optional):
 ```bash
 bash Installed.sh
 ```
 
-## ⚖️ Ethical Use Policy
+Start the Python server:
+```bash
+python3 server.py
+```
 
-This project is created for:
-
-- Cybersecurity education.
-- Authorized security testing.
-- Understanding browser location permissions.
-- Learning about online privacy and security.
-
-**Important:**
-
-- Always obtain explicit user consent.
-- Never collect someone's location secretly.
-- Never use this project for stalking, phishing, or unauthorized tracking.
-- Respect privacy and applicable laws.
-
-## 👨‍💻 Developer
-
-**Sam Bahadur Thapa**
-
-GitHub: [@sambahadur15555-prog](https://github.com/sambahadur15555-prog)
-
-Repository: [Location-Phisher](https://github.com/sambahadur15555-prog/Location-phisher)
-
-## 📜 License
-
-License and usage permissions should be defined by the repository owner.
-
----
-
-### 🌍 Location-Phisher
-**Learn Cybersecurity. Understand Privacy. Stay Ethical.**
+Once started, the terminal will display:
+ * Demonstration Link: https://<random-subdomain>.trycloudflare.com
+ * Dashboard Link: https://<random-subdomain>.trycloudflare.com/dashboard
+##⚖️ Ethical Use Policy
+This project is created strictly for:
+ * Cybersecurity education and awareness.
+ * Authorized security testing and demonstrations.
+ * Understanding browser permission models and privacy controls.
+Important:
+ * Always obtain explicit, informed consent before testing.
+ * Never collect anyone's location, camera feed, or device information secretly.
+ * Never use this project for stalking, phishing, or unauthorized tracking.
+ * Always respect user privacy and applicable local and international laws.
+##👨‍💻 Developer
+Sam Bahadur Thapa
+ * GitHub: @sambahadur15555-prog
+ * Repository: Location-phisher
+##📜 License
+This project is intended for educational purposes. All rights and usage terms are managed by the repository owner.
+##🌍 Location-Phisher
+Learn Cybersecurity. Understand Privacy. Stay Ethical.
