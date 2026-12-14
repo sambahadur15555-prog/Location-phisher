@@ -42,12 +42,13 @@ Location-phisher/
 ├── server.py
 └── README.md
 ```
-
+---
 ##🛠️ Requirements
  * Python 3 (flask, flask-socketio)
  * Cloudflared (for public tunnel URLs)
  * Git & Bash
  * Modern Web Browser
+   ---
 ##📥 Installation
 1. Clone the Repository
 ```bash
@@ -72,6 +73,7 @@ apt update && apt install -ve pythons python3-pip git
 pip3 install flask flask-socketio
 ```
 (Ensure cloudflared is installed and available in your system PATH.)
+---
 ##▶️ Usage
 Run the automated setup script (optional):
 ```bash
@@ -86,6 +88,7 @@ python3 server.py
 Once started, the terminal will display:
  * Demonstration Link: https://<random-subdomain>.trycloudflare.com
  * Dashboard Link: https://<random-subdomain>.trycloudflare.com/dashboard
+   ---
 ##⚖️ Ethical Use Policy
 This project is created strictly for:
  * Cybersecurity education and awareness.
@@ -96,11 +99,15 @@ Important:
  * Never collect anyone's location, camera feed, or device information secretly.
  * Never use this project for stalking, phishing, or unauthorized tracking.
  * Always respect user privacy and applicable local and international laws.
+   ---
 ##👨‍💻 Developer
 Sam Bahadur Thapa
  * GitHub: @sambahadur15555-prog
  * Repository: Location-phisher
+   ---
 ##📜 License
 This project is intended for educational purposes. All rights and usage terms are managed by the repository owner.
+   ---
 ##🌍 Location-Phisher
 Learn Cybersecurity. Understand Privacy. Stay Ethical.
+  ---
