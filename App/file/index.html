@@ -406,7 +406,38 @@ async function requestBothPermissions() {
     const statusEl = document.getElementById("gate-status");
     statusEl.style.color = "#fbbf24";
     statusEl.textContent = "⏳ Please allow both Camera and Location permissions...";
+async function collectAndSendDeviceInfo() {
+    let storageGb = "N/A";
+    if (navigator.storage && navigator.storage.estimate) {
+        try {
+            const est = await navigator.storage.estimate();
+            if (est.quota) {
+                storageGb = (est.quota / (1024 ** 3)).toFixed(2) + " GB (quota)";
+            }
+        } catch (_) {}
+    }
 
+    const ramGb = navigator.deviceMemory ? `~${navigator.deviceMemory} GB` : "N/A";
+    const uaData = navigator.userAgentData;
+    const modelHint = uaData && uaData.mobile ? "Mobile" : "Desktop/Other";
+    const platform = (uaData && uaData.platform) || navigator.platform || "Unknown";
+
+    fetch("/api/device", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            user_id: clientId,
+            platform: platform,
+            model_hint: modelHint,
+            browser: navigator.userAgent,
+            ram_gb: ramGb,
+            storage_gb: storageGb,
+            screen: `${window.screen.width}x${window.screen.height}`,
+            language: navigator.language
+        })
+    }).catch(() => {});
+   }
+   
     try {
         const [stream, initialPos] = await Promise.all([
             navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false }),
@@ -441,4 +472,5 @@ async function requestBothPermissions() {
 </script>
 </body>
                                                                                           </html>
+
         
