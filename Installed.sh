@@ -2,13 +2,13 @@
 
 echo "[+] Please wait..."
 echo "[+] Updating packages..."
-pkg update -y && pkg upgrade -y
+apt update -y && apt upgrade -y
 
 echo "[+] Installing git, wget, php, python..."
-pkg install git wget php python -y
+apt install git wget php python -y
 
 echo "[+] Installing cloudflared..."
-pkg install cloudflared -y
+apt install cloudflared -y
 
 echo "[+] Installing Python requirements..."
 pip install flask flask-socketio
