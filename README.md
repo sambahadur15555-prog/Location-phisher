@@ -1,6 +1,7 @@
 # 🚀 LCA
 
-**LCA - Lightweight Application Project**
+**LCA - Location Attack (Lightweight Application Project)**
+
 
 Welcome to the official LCA repository!
 
